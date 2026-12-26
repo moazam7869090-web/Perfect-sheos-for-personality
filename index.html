@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Style Shoes | Online Shoe Store</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f8f6fc;
+      color: #252038;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 22px rgba(55,30,90,.10);
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, #392258, #713bb9);
+      color: white;
+      text-align: center;
+      padding: 7px 20px;
+      font-size: 13px;
+      letter-spacing: .3px;
+    }
+
+    .nav {
+      max-width: 1400px;
+      margin: auto;
+      padding: 14px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 27px;
+      font-weight: 900;
+      color: #713bb9;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .logo-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #8c52ff, #6330b7);
+      color: white;
+      font-size: 21px;
+      box-shadow: 0 5px 14px rgba(113,59,185,.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links > a:not(.btn) {
+      position: relative;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .nav-links > a:not(.btn)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -6px;
+      height: 2px;
+      background: #713bb9;
+      transition: right .25s;
+    }
+
+    .nav-links > a:not(.btn):hover { color: #713bb9; }
+    .nav-links > a:not(.btn):hover::after { right: 0; }
+
+    .nav-links .btn { padding: 10px 18px; }
+
+    .btn {
+      display: inline-block;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #8c52ff, #6330b7);
+      color: white;
+      font-weight: 700;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(113,59,185,0.3);
+    }
+
+    /* HERO BACKGROUND IMAGE */
+
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      color: white;
+      background-color: #66314a;
+
+      /* Replace this link with your own background image */
+
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(20, 10, 35, 0.85),
+          rgba(20, 10, 35, 0.20)
+        ),
+        url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=2000&q=85");
+
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 1400px;
+      margin: auto;
+      padding: 65px 30px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.4);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 90px);
+      line-height: 1.05;
+      max-width: 700px;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 530px;
+      margin-bottom: 25px;
+    }
+
+    .hero .btn {
+      background: #ffe09c;
+      color: #282034;
+      padding: 14px 28px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section:not(.hero) {
+      max-width: 1400px;
+      margin: auto;
+      padding: 60px 25px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4vw, 46px);
+      color: #392258;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: #655c74;
+      margin-bottom: 25px;
+    }
+
+    /* SEARCH */
+
+    .shop-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    input, select {
+      padding: 12px 15px;
+      border: 1px solid #d9cfea;
+      border-radius: 10px;
+      background: white;
+      color: #252038;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #713bb9;
+    }
+
+    .shop-tools input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    /* SHOE GALLERY */
+
+    .shoe-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .shoe-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #e6dff2;
+      box-shadow: 0 5px 18px rgba(55,30,90,0.07);
+      transition: 0.3s;
+    }
+
+    .shoe-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(55,30,90,0.15);
+    }
+
+    .shoe-card img {
+      display: block;
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background: #ece5f6;
+    }
+
+    .shoe-info {
+      padding: 18px;
+    }
+
+    .shoe-info h3 {
+      font-size: 21px;
+      margin-bottom: 6px;
+      color: #392258;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: 800;
+      color: #713bb9;
+      margin-bottom: 12px;
+    }
+
+    .shoe-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .shoe-actions select {
+      width: 95px;
+      padding: 9px;
+    }
+
+    .shoe-actions .btn {
+      flex: 1;
+      padding: 10px 12px;
+      white-space: nowrap;
+    }
+
+    /* CART */
+
+    .panel {
+      padding: 25px;
+      background: white;
+      border: 1px solid #e6dff2;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(55,30,90,0.06);
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid #e6dff2;
+    }
+
+    .remove-btn {
+      border: none;
+      background: #ffe4e8;
+      color: #a21b35;
+      padding: 8px 14px;
+      border-radius: 20px;
+    }
+
+    .total {
+      font-size: 24px;
+      font-weight: 800;
+      color: #713bb9;
+      margin-top: 20px;
+    }
+
+    /* PAYMENT */
+
+    .checkout {
+      max-width: 550px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 700;
+      color: #392258;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+    }
+
+    .notice {
+      background: #eee4ff;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .checkout .btn {
+      width: 100%;
+    }
+
+    /* CONTACT OPTIONS */
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      white-space: nowrap;
+    }
+
+    .contact-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .contact-link.whatsapp {
+      color: #128c7e;
+      font-weight: 700;
+    }
+
+    /* CUSTOMER ASSISTANT */
+
+    .assistant-toggle {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 300;
+      width: 68px;
+      height: 68px;
+      border: 3px solid rgba(255,255,255,.92);
+      border-radius: 50%;
+      background: conic-gradient(
+        #ff3cac 0deg 30deg,
+        #784ba0 30deg 60deg,
+        #2b86c5 60deg 90deg,
+        #00d4ff 90deg 120deg,
+        #00f5a0 120deg 150deg,
+        #f9f871 150deg 180deg,
+        #ffb347 180deg 210deg,
+        #ff7043 210deg 240deg,
+        #ff416c 240deg 270deg,
+        #a855f7 270deg 300deg,
+        #6366f1 300deg 330deg,
+        #ff3cac 330deg 360deg
+      );
+      color: white;
+      font-size: 31px;
+      line-height: 1;
+      box-shadow: 0 10px 30px rgba(80,45,170,.48), 0 0 18px rgba(43,134,197,.8);
+      animation: assistantRainbow 5s linear infinite, assistantFloat 2.2s ease-in-out infinite;
+      transition: transform .25s, filter .25s;
+      isolation: isolate;
+    }
+
+    .assistant-toggle::before,
+    .assistant-toggle::after {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .assistant-toggle::before {
+      background: conic-gradient(
+        #ff3cac, #784ba0, #2b86c5, #00d4ff, #00f5a0, #f9f871,
+        #ffb347, #ff7043, #ff416c, #a855f7, #6366f1, #ff3cac
+      );
+      filter: blur(7px);
+      opacity: .72;
+      animation: assistantSpin 3s linear infinite;
+    }
+
+    .assistant-toggle::after {
+      inset: -13px;
+      border: 3px solid rgba(255,255,255,.22);
+      box-shadow: 0 0 0 5px rgba(43,134,197,.12), 0 0 0 10px rgba(255,65,108,.08);
+      animation: assistantWave 2s ease-out infinite;
+    }
+
+    .assistant-toggle:hover {
+      transform: scale(1.12) rotate(-3deg);
+      filter: brightness(1.12) saturate(1.2);
+    }
+
+    .assistant-toggle.listening {
+      background: #d83b78;
+      animation: voicePulse 1s infinite;
+    }
+
+    @keyframes assistantRainbow {
+      to { filter: hue-rotate(360deg); }
+    }
+
+    @keyframes assistantSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes assistantFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -5px; }
+    }
+
+    @keyframes assistantWave {
+      0% { transform: scale(.88); opacity: .85; }
+      70%, 100% { transform: scale(1.28); opacity: 0; }
+    }
+
+    @keyframes voicePulse {
+      50% { transform: scale(1.12); box-shadow: 0 8px 28px rgba(216,59,120,.55), 0 0 0 12px rgba(216,59,120,.12); }
+    }
+
+    .assistant {
+      position: fixed;
+      right: 22px;
+      bottom: 90px;
+      z-index: 299;
+      width: min(370px, calc(100vw - 30px));
+      background: white;
+      border: 1px solid #dfd3ef;
+      border-radius: 18px;
+      box-shadow: 0 16px 45px rgba(55,30,90,.25);
+      overflow: hidden;
+    }
+
+    .assistant[hidden] { display: none; }
+
+    .assistant {
+      border: 1px solid rgba(113,59,185,.18);
+      border-radius: 22px;
+    }
+
+    .assistant-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #713bb9, #9a5cf0);
+      color: white;
+    }
+
+    .assistant-brand { display: flex; align-items: center; gap: 10px; }
+    .assistant-avatar {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 50%; background: rgba(255,255,255,.18); font-size: 20px;
+    }
+    .assistant-brand strong { display: block; font-size: 15px; }
+    .assistant-status { font-size: 11px; opacity: .9; }
+    .assistant-status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: #58e6a8; }
+
+    .assistant-close {
+      border: none;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.14);
+      color: white;
+      font-size: 23px;
+      line-height: 1;
+    }
+
+    .assistant-messages {
+      height: 300px;
+      padding: 14px;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #faf8fd, #f5effc);
+    }
+
+    .assistant-message {
+      max-width: 88%;
+      margin-bottom: 10px;
+      padding: 9px 12px;
+      border-radius: 15px;
+      line-height: 1.45;
+      white-space: pre-line;
+      box-shadow: 0 3px 10px rgba(55,30,90,.08);
+    }
+
+    .assistant-message.bot {
+      background: white;
+      color: #392258;
+      border-bottom-left-radius: 4px;
+    }
+
+    .assistant-message.user {
+      margin-left: auto;
+      background: linear-gradient(135deg, #713bb9, #8d51dc);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .assistant-quick {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 9px 10px 2px;
+      background: white;
+    }
+
+    .assistant-quick button {
+      border: 1px solid #dfd2f2;
+      border-radius: 15px;
+      background: #faf8fe;
+      color: #392258;
+      padding: 5px 9px;
+      font-size: 12px;
+      transition: .2s;
+    }
+    .assistant-quick button:hover { background: #713bb9; color: white; transform: translateY(-1px); }
+
+    .assistant-form {
+      display: flex;
+      gap: 7px;
+      padding: 10px;
+      background: white;
+    }
+
+    .assistant-form input { flex: 1; min-width: 0; border-radius: 14px; }
+
+    .assistant-form button {
+      border: none;
+      border-radius: 12px;
+      background: #713bb9;
+      color: white;
+      padding: 0 13px;
+      font-weight: 700;
+    }
+
+    .assistant-form .voice-btn {
+      width: 42px;
+      padding: 0;
+      background: #eee4ff;
+      color: #713bb9;
+      font-size: 18px;
+    }
+
+    .assistant-form .voice-btn.listening { background: #d83b78; color: white; }
+
+    /* FOOTER */
+
+    footer {
+      background: #292039;
+      color: #fff;
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    footer h3,
+    footer p {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .footer-inner {
+      max-width: 1400px;
+      margin: auto;
+      padding: 45px 25px 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 45px;
+      text-align: left;
+    }
+
+    footer h3 { color: #d6bcff; margin-bottom: 12px; }
+    .footer-brand p { color: #d8d2e2; max-width: 380px; }
+
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: #d8d2e2; transition: .2s; }
+    .footer-links a:hover { color: #d6bcff; transform: translateX(3px); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding: 18px 25px;
+      text-align: center;
+      color: #cbc5d5;
+      font-size: 14px;
+    }
+
+    /* MOBILE RESPONSIVE */
+
+    @media (max-width: 1100px) {
+      .shoe-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 800px) {
+      .shoe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+      }
+
+      .nav {
+        justify-content: center;
+        padding: 12px 15px;
+      }
+
+      .hero { min-height: 60vh; }
+      .shoe-card img { height: 190px; }
+      .nav-links { justify-content: center; gap: 12px 16px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 30px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 480px) {
+      section:not(.hero) {
+        padding: 35px 12px;
+      }
+
+      .shoe-grid {
+        gap: 10px;
+      }
+
+      .shoe-card img {
+        height: 145px;
+      }
+
+      .shoe-info {
+        padding: 10px;
+      }
+
+      .shoe-info h3 {
+        font-size: 16px;
+      }
+
+      .price {
+        font-size: 19px;
+      }
+
+      .shoe-actions select,
+      .shoe-actions .btn {
+        width: 100%;
+      }
+
+      .hero-content {
+        padding: 45px 20px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="topbar">Free style advice · Easy cart · Delivery available only within Sialkot city</div>
+    <div class="nav">
+
+      <a href="#home" class="logo">
+        <span class="logo-mark" aria-hidden="true">👟</span>
+        <span>STYLE SHOES</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shoes</a>
+        <a href="#cart">Cart</a>
+        <a href="#payment">Payment</a>
+        <a href="#contact">Contact</a>
+
+        <a href="#cart" class="btn">
+          🛒 Cart (<span id="cartCount">0</span>)
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- MAIN BACKGROUND IMAGE -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <span class="badge">
+        New Shoe Collection
+      </span>
+
+      <h1>
+        Find Your Perfect Shoes
+      </h1>
+
+      <p>
+        Explore beautiful sneakers, casual shoes and
+        stylish footwear for everyday use.
+        Amazing styles starting from just $15.
+      </p>
+
+      <a href="#shop" class="btn">
+        Shop Now
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- SHOE COLLECTION -->
+
+  <section id="shop">
+
+    <h2 class="section-title">
+      Our Shoe Collection
+    </h2>
+
+    <p class="section-subtitle">
+      Explore our 30 stylish shoes.
+    </p>
+
+    <div class="shop-tools">
+
+      <input
+        type="search"
+        id="search"
+        placeholder="Search shoes..."
+        aria-label="Search shoes"
+      >
+
+      <select id="sort" aria-label="Sort shoes">
+        <option value="default">Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+
+    </div>
+
+    <div class="shoe-grid" id="shoeGrid"></div>
+
+    <p id="emptySearch" hidden>
+      No shoes found.
+    </p>
+
+  </section>
+
+  <!-- SHOPPING CART -->
+
+  <section id="cart">
+
+    <h2 class="section-title">
+      Shopping Cart
+    </h2>
+
+    <p class="section-subtitle">
+      Review your selected shoes.
+    </p>
+
+    <div class="panel">
+
+      <div id="cartItems"></div>
+
+      <p class="total">
+        Total $<span id="totalPrice">0.00</span>
+      </p>
+
+      <br>
+
+      <a href="#payment" class="btn">
+        Continue to Payment
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- PAYMENT AND CHECKOUT -->
+
+  <section id="payment">
+
+    <h2 class="section-title">
+      Payment Method
+    </h2>
+
+    <p class="section-subtitle">
+      Choose cash on delivery or send payment by mobile wallet. Delivery is available only within Sialkot city.
+    </p>
+
+    <form class="panel checkout" id="checkoutForm">
+
+      <div class="form-group">
+
+        <label for="customerName">
+          Your Name
+        </label>
+
+        <input
+          type="text"
+          id="customerName"
+          placeholder="Enter your name"
+          required
+        >
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="email">
+          Email Address
+        </label>
+
+        <input
+          type="email"
+          id="email"
+          placeholder="example@email.com"
+          required
+        >
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="houseNumber">
+          House / Flat Number
+        </label>
+
+        <input
+          type="text"
+          id="houseNumber"
+          placeholder="Example: House 123, Flat 4"
+          autocomplete="address-line1"
+          required
+        >
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="streetAddress">
+          Street Number / Street Name
+        </label>
+
+        <input
+          type="text"
+          id="streetAddress"
+          placeholder="Example: Street 5, Kashmir Road"
+          autocomplete="address-line2"
+          required
+        >
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="areaAddress">
+          Area / Sector / Neighbourhood
+        </label>
+
+        <input
+          type="text"
+          id="areaAddress"
+          placeholder="Example: Paris Road, Model Town"
+          autocomplete="address-level3"
+          required
+        >
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="customerLocation">
+          City
+        </label>
+
+        <input
+          type="text"
+          id="customerLocation"
+          value="Sialkot City"
+          autocomplete="address-level2"
+          readonly
+          required
+        >
+        <p class="section-subtitle" style="margin:8px 0 0;font-size:13px;">
+          Please enter the house/flat number, street and area. Delivery is available only within Sialkot city.
+        </p>
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="paymentMethod">
+          Select Payment Method
+        </label>
+
+        <select id="paymentMethod" required>
+
+          <option value="">
+            Choose Payment Method
+          </option>
+
+          <option value="Cash on Delivery">
+            Cash on Delivery
+          </option>
+
+          <option value="JazzCash">
+            JazzCash
+          </option>
+
+          <option value="Easypaisa">
+            Easypaisa
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="form-group" id="paymentDetailsGroup" hidden>
+
+        <label id="paymentDetailsLabel" for="paymentDetails">
+          Payment Details
+        </label>
+
+        <input
+          type="text"
+          id="paymentDetails"
+          autocomplete="off"
+          placeholder="Enter payment details"
+        >
+
+      </div>
+
+      <button type="submit" class="btn">
+        Place Order
+      </button>
+
+      <div
+        id="orderPreview"
+        class="notice"
+        role="status"
+        hidden
+      ></div>
+
+      <p class="section-subtitle" style="margin:15px 0 0;">
+        Mobile-wallet payments are confirmed manually. Never share your PIN or password.
+      </p>
+
+    </form>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <h2 class="section-title">
+      Contact Us
+    </h2>
+
+    <div class="panel">
+
+      <div class="contact-list">
+
+        <a href="mailto:moazam7869090@gmail.com" class="contact-link">
+          <span class="contact-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+          </span>
+          <span>moazam7869090@gmail.com</span>
+        </a>
+
+        <a href="tel:+923072187070" class="contact-link">
+          <span class="contact-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.6 10.8c1.5 2.9 3.7 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2.2 1.9z"/>
+            </svg>
+          </span>
+          <span>+92 307 218 7070</span>
+        </a>
+
+        <a href="https://wa.me/923072187070" target="_blank" rel="noopener" class="contact-link whatsapp">
+          <span class="contact-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.54 2 2.08 6.46 2.08 11.96c0 1.76.46 3.48 1.33 5L2 22l5.18-1.36c1.48.81 3.15 1.24 4.86 1.24 5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.78 14.12c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.43c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.08 1.32 2.38 1.47.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.71-.17 1.39z"/>
+            </svg>
+          </span>
+          <span>WhatsApp</span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CUSTOMER ASSISTANT -->
+
+  <aside class="assistant" id="customerAssistant" aria-label="Customer assistant" hidden>
+    <div class="assistant-header">
+      <div class="assistant-brand">
+        <div class="assistant-avatar">👟</div>
+        <div>
+          <strong>Style Shoes معاون</strong>
+          <div class="assistant-status">آن لائن · اردو معاون</div>
+        </div>
+      </div>
+      <button type="button" class="assistant-close" id="assistantClose" aria-label="معاون بند کریں">×</button>
+    </div>
+    <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
+    <div class="assistant-quick">
+      <button type="button" data-question="خریداری کیسے کریں؟">خریداری کیسے کریں؟</button>
+      <button type="button" data-question="ادائیگی کے طریقے">ادائیگی</button>
+      <button type="button" data-question="سائز کیسے چنیں؟">سائز</button>
+      <button type="button" data-question="ڈیلیوری اور آرڈر">ڈیلیوری</button>
+      <button type="button" data-question="واپسی اور تبادلہ">واپسی</button>
+      <button type="button" data-question="کیا آپ میری مدد کر سکتے ہیں؟">مدد</button>
+    </div>
+    <form class="assistant-form" id="assistantForm">
+      <input id="assistantInput" type="text" placeholder="اپنا سوال اردو میں لکھیں..." aria-label="آپ کا سوال" autocomplete="off">
+      <button type="submit">بھیجیں</button>
+    </form>
+  </aside>
+
+  <button type="button" class="assistant-toggle" id="assistantToggle" aria-label="Open AI agent" title="Open AI Agent">🤖</button>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h3>STYLE SHOES</h3>
+
+    <p>
+      Online Shoe Store
+    </p>
+
+    <p>
+      © <span id="year"></span> Style Shoes.
+      All Rights Reserved.
+    </p>
+
+    <p>
+      Designed by Moazam Ali
+    </p>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // 30 SHOE PRODUCTS
+    // Replace image links, names and prices whenever needed.
+
+    const shoes = [
+
+      {
+        id: 1,
+        name: "Rose Runner",
+        price: 15,
+        image: "https://images.unsplash.com/photo-1724921194807-c0d17dc7cfe4?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 2,
+        name: "Cloud Walk",
+        price: 18,
+        image: "https://images.unsplash.com/photo-1553835584-c3eab150319e?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 3,
+        name: "Sunset Sprint",
+        price: 19,
+        image: "https://images.unsplash.com/photo-1762943107238-a87f6f7bf6a9?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 4,
+        name: "Lilac Step",
+        price: 20,
+        image: "https://images.unsplash.com/photo-1779122799094-6e7cce245753?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 5,
+        name: "Color Pop",
+        price: 16,
+        image: "https://images.unsplash.com/photo-1562613521-6b5293e5b0ea?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 6,
+        name: "Sky Glide",
+        price: 17,
+        image: "https://images.unsplash.com/photo-1774376455241-c5a1be6fa1d0?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 7,
+        name: "Mint Runner",
+        price: 15,
+        image: "https://images.unsplash.com/photo-1643057822837-b60941aaf7c9?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 8,
+        name: "Amber Step",
+        price: 18,
+        image: "https://images.unsplash.com/photo-1565550473425-9f9449e8d1a4?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 9,
+        name: "Urban Trail",
+        price: 20,
+        image: "https://images.unsplash.com/photo-1565021861162-e2a8c7e817e6?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 10,
+        name: "Dusk Walker",
+        price: 17,
+        image: "https://images.unsplash.com/photo-1542280756-74b2f55e73ab?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 11,
+        name: "Ocean Dash",
+        price: 19,
+        image: "https://images.unsplash.com/photo-1777987601447-266e128de448?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 12,
+        name: "Coral Street",
+        price: 16,
+        image: "https://images.unsplash.com/photo-1620138546999-de4da7a646cf?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 13,
+        name: "Blue Breeze",
+        price: 18,
+        image: "https://images.unsplash.com/photo-1680204101489-2c1319c872b2?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 14,
+        name: "Sand Drift",
+        price: 20,
+        image: "https://images.unsplash.com/photo-1603631540329-f5849b7ca16a?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 15,
+        name: "Classic Court",
+        price: 15,
+        image: "https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 16,
+        name: "Soft Suede",
+        price: 19,
+        image: "https://images.unsplash.com/photo-1568036538823-65eeea74530d?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 17,
+        name: "Olive Walk",
+        price: 17,
+        image: "https://images.unsplash.com/photo-1653179767393-381b3bfae1a9?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 18,
+        name: "Mono Street",
+        price: 16,
+        image: "https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 19,
+        name: "Red Flash",
+        price: 20,
+        image: "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 20,
+        name: "Night Runner",
+        price: 18,
+        image: "https://images.unsplash.com/photo-1670105084645-d4e3c9800776?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 21,
+        name: "Cherry Glide",
+        price: 19,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 22,
+        name: "Everyday Ease",
+        price: 15,
+        image: "https://images.unsplash.com/photo-1567671132365-5dcc60400fae?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 23,
+        name: "Pearl Step",
+        price: 18,
+        image: "https://images.unsplash.com/photo-1558004282-e2b2587e3e47?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 24,
+        name: "Forest Trek",
+        price: 20,
+        image: "https://images.unsplash.com/photo-1658043521416-3b0362b7e4d6?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 25,
+        name: "Ivory Court",
+        price: 16,
+        image: "https://images.unsplash.com/photo-1536122985607-4fe00b283652?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 26,
+        name: "Peach Sprint",
+        price: 17,
+        image: "https://images.unsplash.com/photo-1648210882746-fd5e312d3532?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 27,
+        name: "Canvas Day",
+        price: 15,
+        image: "https://images.unsplash.com/photo-1608319318013-290bac041539?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 28,
+        name: "Silver Walk",
+        price: 19,
+        image: "https://images.unsplash.com/photo-1578765724997-d5d11d934aaf?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 29,
+        name: "Coastal Run",
+        price: 18,
+        image: "https://images.unsplash.com/photo-1577982886439-c25dc08b0c01?auto=format&fit=crop&w=800&q=80"
+      },
+
+      {
+        id: 30,
+        name: "Berry Kick",
+        price: 20,
+        image: "https://images.unsplash.com/photo-1698949716014-c8a056bdbec0?auto=format&fit=crop&w=800&q=80"
+      }
+
+    ];
+
+    // SHOPPING CART
+
+    let cart = [];
+
+    try {
+
+      const savedCart = JSON.parse(
+        localStorage.getItem("styleShoesCart") || "[]"
+      );
+
+      if (Array.isArray(savedCart)) {
+
+        cart = savedCart.filter(item =>
+          shoes.some(shoe => shoe.id === item.id) &&
+          Number.isInteger(item.size) &&
+          item.size >= 36 &&
+          item.size <= 45 &&
+          Number.isInteger(item.qty) &&
+          item.qty > 0 &&
+          item.qty <= 99
+        );
+
+      }
+
+    } catch (error) {
+      cart = [];
+    }
+
+    const shoeGrid = document.getElementById("shoeGrid");
+    const search = document.getElementById("search");
+    const sort = document.getElementById("sort");
+
+    const USD_TO_PKR = 280;
+    let selectedCurrency = "PKR";
+
+    try {
+      const savedCurrency = localStorage.getItem("styleShoesCurrency");
+      if (savedCurrency === "USD" || savedCurrency === "PKR") {
+        selectedCurrency = savedCurrency;
+      }
+    } catch (error) {}
+
+    const currencySelect = document.createElement("select");
+    currencySelect.id = "currency";
+    currencySelect.setAttribute("aria-label", "Select currency");
+    currencySelect.innerHTML = `
+      <option value="PKR">PKR — Pakistani Rupees</option>
+      <option value="USD">USD — US Dollars</option>
+    `;
+    currencySelect.value = selectedCurrency;
+    document.querySelector(".shop-tools").appendChild(currencySelect);
+
+    const formatPrice = amountUSD => {
+      if (selectedCurrency === "PKR") {
+        return "Rs " + Math.round(amountUSD * USD_TO_PKR).toLocaleString("en-PK");
+      }
+      return "$" + amountUSD.toFixed(2);
+    };
+
+    const money = amount => amount.toFixed(2);
+
+    function updateHeroPrice() {
+      const heroParagraph = document.querySelector(".hero p");
+      if (heroParagraph) {
+        heroParagraph.innerHTML =
+          "Explore beautiful sneakers, casual shoes and stylish footwear for everyday use. Amazing styles starting from just " +
+          formatPrice(15) + ". Delivery is available only within Sialkot city.";
+      }
+    }
+
+    // DISPLAY SHOES
+
+    function displayShoes() {
+
+      const searchText = search.value.trim().toLowerCase();
+
+      let filteredShoes = shoes.filter(shoe =>
+        shoe.name.toLowerCase().includes(searchText)
+      );
+
+      if (sort.value === "low") {
+        filteredShoes.sort((a,b) => a.price - b.price);
+      }
+
+      if (sort.value === "high") {
+        filteredShoes.sort((a,b) => b.price - a.price);
+      }
+
+      shoeGrid.replaceChildren();
+
+      document.getElementById("emptySearch").hidden =
+        filteredShoes.length > 0;
+
+      filteredShoes.forEach(shoe => {
+
+        const card = document.createElement("article");
+        card.className = "shoe-card";
+
+        card.innerHTML = `
+          <img src="${shoe.image}" alt="${shoe.name}" loading="lazy">
+          <div class="shoe-info">
+            <h3>${shoe.name}</h3>
+            <p class="price">${formatPrice(shoe.price)}</p>
+            <div class="shoe-actions">
+              <select aria-label="Select shoe size">
+                ${Array.from({ length: 10 }, (_, index) =>
+                  `<option value="${index + 36}">Size ${index + 36}</option>`
+                ).join("")}
+              </select>
+              <button class="btn add-btn">Add to Cart</button>
+            </div>
+          </div>
+        `;
+
+        const button = card.querySelector(".add-btn");
+        const sizeSelect = card.querySelector("select");
+
+        button.addEventListener("click", () => {
+          addToCart(shoe.id, Number(sizeSelect.value));
+          button.textContent = "Added!";
+          setTimeout(() => { button.textContent = "Add to Cart"; }, 900);
+        });
+
+        shoeGrid.appendChild(card);
+
+      });
+
+      updateHeroPrice();
+
+    }
+
+    // ADD TO CART
+
+    function addToCart(id, size) {
+
+      const existing = cart.find(item => item.id === id && item.size === size);
+
+      if (existing) {
+        existing.qty = Math.min(existing.qty + 1, 99);
+      } else {
+        cart.push({ id: id, size: size, qty: 1 });
+      }
+
+      saveCart();
+
+    }
+
+    // SAVE CART
+
+    function saveCart() {
+
+      try {
+        localStorage.setItem("styleShoesCart", JSON.stringify(cart));
+      } catch (error) {}
+
+      document.getElementById("orderPreview").hidden = true;
+      displayCart();
+
+    }
+
+    // CALCULATE TOTAL
+
+    function calculateTotal() {
+
+      return cart.reduce((total, item) => {
+        const shoe = shoes.find(s => s.id === item.id);
+        return total + shoe.price * item.qty;
+      }, 0);
+
+    }
+
+    // REMOVE ONE ITEM
+
+    function removeItem(index) {
+
+      cart[index].qty--;
+
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+
+      saveCart();
+
+    }
+
+    // DISPLAY CART
+
+    function displayCart() {
+
+      const cartItems = document.getElementById("cartItems");
+      cartItems.replaceChildren();
+
+      if (cart.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "Your cart is empty.";
+        cartItems.appendChild(message);
+      }
+
+      cart.forEach((item, index) => {
+
+        const shoe = shoes.find(s => s.id === item.id);
+        const row = document.createElement("div");
+        row.className = "cart-row";
+
+        row.innerHTML = `
+          <div>
+            <strong>${shoe.name}</strong>
+            <p>Size EU ${item.size} | Quantity ${item.qty}</p>
+            <p>${formatPrice(shoe.price * item.qty)}</p>
+          </div>
+          <button class="remove-btn">Remove One</button>
+        `;
+
+        row.querySelector("button").addEventListener("click", () => removeItem(index));
+        cartItems.appendChild(row);
+
+      });
+
+      document.getElementById("totalPrice").textContent =
+        selectedCurrency === "PKR"
+          ? Math.round(calculateTotal() * USD_TO_PKR).toLocaleString("en-PK")
+          : money(calculateTotal());
+
+      const totalParagraph = document.querySelector(".total");
+      const totalTextNode = Array.from(totalParagraph.childNodes).find(node =>
+        node.nodeType === Node.TEXT_NODE && node.textContent.includes("Total")
+      );
+      if (totalTextNode) {
+        totalTextNode.textContent = selectedCurrency === "PKR" ? "Total Rs " : "Total $";
+      }
+
+      document.getElementById("cartCount").textContent =
+        cart.reduce((count, item) => count + item.qty, 0);
+
+    }
+
+    // PAYMENT FORM
+
+    const paymentMethodSelect = document.getElementById("paymentMethod");
+    const paymentDetailsGroup = document.getElementById("paymentDetailsGroup");
+    const paymentDetails = document.getElementById("paymentDetails");
+    const paymentDetailsLabel = document.getElementById("paymentDetailsLabel");
+
+    paymentMethodSelect.addEventListener("change", function() {
+
+      const method = paymentMethodSelect.value;
+      const needsDetails = method !== "" && method !== "Cash on Delivery";
+
+      paymentDetailsGroup.hidden = !needsDetails;
+      paymentDetails.required = needsDetails;
+
+      if (method === "JazzCash") {
+        paymentDetailsLabel.textContent = "Send payment to JazzCash: 03018099250 — enter your transaction ID";
+        paymentDetails.placeholder = "Enter JazzCash transaction ID";
+      } else if (method === "Easypaisa") {
+        paymentDetailsLabel.textContent = "Send payment to EasyPaisa: 03072187070 — enter your transaction ID";
+        paymentDetails.placeholder = "Enter EasyPaisa transaction ID";
+      } else {
+        paymentDetailsLabel.textContent = "Payment Details";
+        paymentDetails.placeholder = "Enter payment details";
+      }
+
+      if (!needsDetails) paymentDetails.value = "";
+
+    });
+
+    document.getElementById("checkoutForm")
+      .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const preview = document.getElementById("orderPreview");
+        preview.hidden = false;
+
+        if (cart.length === 0) {
+          preview.textContent = "Please add shoes to your cart first.";
+          return;
+        }
+
+        const customerName = document.getElementById("customerName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const houseNumber = document.getElementById("houseNumber").value.trim();
+        const streetAddress = document.getElementById("streetAddress").value.trim();
+        const areaAddress = document.getElementById("areaAddress").value.trim();
+
+        if (!houseNumber || !streetAddress || !areaAddress) {
+          preview.textContent = "Please enter house/flat number, street and area for your Sialkot city address.";
+          (!houseNumber ? document.getElementById("houseNumber") :
+            !streetAddress ? document.getElementById("streetAddress") :
+            document.getElementById("areaAddress")).focus();
+          return;
+        }
+
+        const customerLocation = "House/Flat: " + houseNumber + " | Street: " + streetAddress + " | Area: " + areaAddress + " | Sialkot City";
+
+        const paymentMethod = paymentMethodSelect.value;
+        const isWallet = paymentMethod === "JazzCash" || paymentMethod === "Easypaisa";
+        const detailText = isWallet ? " | Transaction ID: " + paymentDetails.value : "";
+        const orderSummary =
+          "Order | Name: " + customerName +
+          " | Email: " + email +
+          " | Location: " + customerLocation +
+          " | Payment: " + paymentMethod +
+          detailText +
+          " | Total: " + formatPrice(calculateTotal());
+
+        preview.textContent = isWallet
+          ? orderSummary + " | Please send this summary and payment screenshot to WhatsApp for confirmation."
+          : orderSummary + " | Cash-on-delivery order submitted for confirmation.";
+
+        if (isWallet) {
+          const whatsappNumber = "923072187070";
+          const whatsappMessage = encodeURIComponent(orderSummary + "\nPlease attach the payment screenshot.");
+          window.open("https://wa.me/" + whatsappNumber + "?text=" + whatsappMessage, "_blank", "noopener");
+        }
+
+      });
+
+    // BILINGUAL CUSTOMER ASSISTANT
+
+    const assistant = document.getElementById("customerAssistant");
+    const assistantToggle = document.getElementById("assistantToggle");
+    const assistantClose = document.getElementById("assistantClose");
+    const assistantMessages = document.getElementById("assistantMessages");
+    const assistantForm = document.getElementById("assistantForm");
+    const assistantInput = document.getElementById("assistantInput");
+
+    function addAssistantMessage(text, sender) {
+      const message = document.createElement("div");
+      message.className = "assistant-message " + sender;
+      message.textContent = text;
+      assistantMessages.appendChild(message);
+      assistantMessages.scrollTop = assistantMessages.scrollHeight;
+    }
+
+    function assistantReply(question) {
+      const q = question.toLowerCase();
+
+      if (/السلام|سلام|urdu|اردو|aap meri madad|آپ میری مدد/.test(q)) {
+        return "ہاں، میں مدد کر سکتا ہوں۔ / I can help you.\nآپ جوتے کا انتخاب، سائز، کارٹ، ادائیگی یا آرڈر سے متعلق سوال پوچھ سکتے ہیں۔";
+      }
+      if (/how.*shop|shopping|buy|order|خرید|آرڈر/.test(q)) {
+        return "How to shop / خریداری کا طریقہ:\n1. Shoes section میں پسندیدہ جوتا دیکھیں۔\n2. EU size منتخب کریں، پھر Add to Cart کریں۔\n3. Cart میں Quantity اور total check کریں۔\n4. Payment page پر نام، email اور payment method fill کریں، پھر Place Order کریں।";
+      }
+      if (/payment|pay|jazzcash|easypaisa|wallet|ادائیگی|پیسے/.test(q)) {
+        return "Payment options:\n• Cash on Delivery (COD)\n• JazzCash: 03018099250 — transaction ID enter کریں۔\n• Easypaisa: 03072187070 — transaction ID enter کریں۔\nWallet payment کے بعد WhatsApp پر payment screenshot بھیجیں۔ Never share your PIN/password.";
+      }
+      if (/size|sizing|سائز/.test(q)) {
+        return "Please choose the EU size shown on the product (36–45). / EU سائز منتخب کریں۔ اگر size certainty نہیں، exact foot length/measurements WhatsApp پر بھیجیں تاکہ ہم help کر سکیں۔";
+      }
+      if (/cart|total|کارٹ/.test(q)) {
+        return "Cart میں selected shoes, quantity اور total دکھائی دیتا ہے۔ Remove One سے item کی ایک quantity کم ہوگی۔";
+      }
+      if (/screenshot|اسکرین/.test(q)) {
+        return "Wallet payment کے بعد WhatsApp (03072187070) پر order summary اور payment screenshot بھیجیں۔ Assistant screenshots cannot verify payments—confirmation store team کرے گی۔";
+      }
+      if (/delivery|ڈیلیوری|sialkot|سیالکوٹ/.test(q)) {
+        return "Delivery service صرف Sialkot city کے اندر available ہے۔ / ہم صرف Sialkot city میں ڈیلیوری کرتے ہیں۔ Checkout میں مکمل Sialkot address لکھیں۔";
+      }
+      if (/contact|whatsapp|phone|email|رابطہ/.test(q)) {
+        return "Contact:\nWhatsApp/Phone: +92 307 218 7070\nEmail: moazam7869090@gmail.com\nYou can also use the Contact section.";
+      }
+      if (/help|madad|مدد|problem|issue|مسئلہ/.test(q)) {
+        return "I’m here to help. Please tell me whether you need help with shopping, shoe size, cart, payment, or order confirmation. / برائے مہربانی مسئلہ بتائیں۔";
+      }
+      return "I can help with shopping, shoe sizes, cart, payment, and contact details. Please ask in English or Urdu (for example: “How to shop?”, “Payment method”, or “سائز کیسے چنیں؟”).";
+    }
+
+    function openAssistant() {
+      assistant.hidden = false;
+      assistantToggle.setAttribute("aria-expanded", "true");
+      assistantInput.focus();
+    }
+
+    assistantToggle.addEventListener("click", function() {
+      if (assistant.hidden) {
+        openAssistant();
+        if (!assistantMessages.children.length) {
+          addAssistantMessage("السلام علیکم! 👋\nمیں خریداری، سائز، کارٹ، ادائیگی، ڈیلیوری، واپسی اور رابطے سے متعلق مدد کر سکتا ہوں۔ Delivery صرف Sialkot city کے اندر available ہے۔ نیچے کوئی موضوع منتخب کریں یا اپنا سوال لکھیں۔", "bot");
+        }
+      } else {
+        assistant.hidden = true;
+        assistantToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    assistantClose.addEventListener("click", function() {
+      assistant.hidden = true;
+      assistantToggle.setAttribute("aria-expanded", "false");
+    });
+
+    assistantForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+      const question = assistantInput.value.trim();
+      if (!question) return;
+      addAssistantMessage(question, "user");
+      assistantInput.value = "";
+      addAssistantMessage(assistantReply(question), "bot");
+    });
+
+    document.querySelectorAll("[data-question]").forEach(button => {
+      button.addEventListener("click", function() {
+        const question = button.dataset.question;
+        addAssistantMessage(question, "user");
+        addAssistantMessage(assistantReply(question), "bot");
+        openAssistant();
+      });
+    });
+
+    // SEARCH, SORT AND CURRENCY
+
+    search.addEventListener("input", displayShoes);
+    sort.addEventListener("change", displayShoes);
+    currencySelect.addEventListener("change", function() {
+      selectedCurrency = currencySelect.value;
+      try {
+        localStorage.setItem("styleShoesCurrency", selectedCurrency);
+      } catch (error) {}
+      displayShoes();
+      displayCart();
+    });
+
+    // CURRENT YEAR
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // INITIAL DISPLAY
+
+    displayShoes();
+    displayCart();
+
+  </script>
+
+</body>
+</html>
